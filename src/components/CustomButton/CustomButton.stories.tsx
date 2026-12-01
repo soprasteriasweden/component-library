@@ -15,8 +15,8 @@ export const DeleteAlt = () => <CustomButton buttonText="Delete" buttonType={But
 export const Download = () => <CustomButton buttonText="Download" buttonType={ButtonType.download} />;
 export const Edit = () => <CustomButton buttonText="Edit" buttonType={ButtonType.edit} />;
 export const EditAlt = () => <CustomButton buttonText="Edit" buttonType={ButtonType.editAlt} />;
-export const Excel = () => <CustomButton buttonText="Excel" buttonType={ButtonType.excel} />;
-export const ExcelAlt = () => <CustomButton buttonText="Excel" buttonType={ButtonType.excelAlt} />;
+export const Excel = () => <CustomButton buttonText="Exportera till Excel" buttonType={ButtonType.excel} />;
+export const ExcelAlt = () => <CustomButton buttonText="Exportera till Excel" buttonType={ButtonType.excelAlt} />;
 export const Pdf = () => <CustomButton buttonText="Pdf" buttonType={ButtonType.pdf} />;
 export const Success = () => <CustomButton buttonText="Success" buttonType={ButtonType.success} />;
 export const Warning = () => <CustomButton buttonText="Warning" buttonType={ButtonType.warning} />;

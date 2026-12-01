@@ -8,7 +8,7 @@ export declare enum ButtonType {
     download = "btn-primary btn-download",
     pdf = "btn-primary btn-pdf",
     excel = "btn-primary btn-excel",
-    excelAlt = "text-secondary px-0 border-0",
+    excelAlt = "text-secondary-emphasis px-0 border-0",
     general = "btn-outline-dark",
     success = "btn-success",
     warning = "btn-warning",

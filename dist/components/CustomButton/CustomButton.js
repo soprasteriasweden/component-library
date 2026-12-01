@@ -23,7 +23,7 @@ export var ButtonType;
     ButtonType["download"] = "btn-primary btn-download";
     ButtonType["pdf"] = "btn-primary btn-pdf";
     ButtonType["excel"] = "btn-primary btn-excel";
-    ButtonType["excelAlt"] = "text-secondary px-0 border-0";
+    ButtonType["excelAlt"] = "text-secondary-emphasis px-0 border-0";
     ButtonType["general"] = "btn-outline-dark";
     ButtonType["success"] = "btn-success";
     ButtonType["warning"] = "btn-warning";

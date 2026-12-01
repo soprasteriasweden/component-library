@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.54 
+* Added `disabled` to `ClearButton`
+* Changed design for alternative excel button 
+
 ## v2.0.53 
 * CustomButton: Added tooltip placement
 

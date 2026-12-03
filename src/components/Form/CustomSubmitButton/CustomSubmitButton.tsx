@@ -1,70 +1,35 @@
 import * as React from "react";
-import { IChildren } from "../../../models/IChildren";
 import { useFormContext } from "react-hook-form";
-import * as bootstrap from "bootstrap";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSearch } from '@fortawesome/free-solid-svg-icons';
+import { ButtonType, CustomButton, ICustomButton } from "../../CustomButton/CustomButton";
 
-export enum CustomSubmitButtonType {
-    default = "btn-primary",
-    alternative = "btn-link",
-    search = "btn-outline-secondary btn-search"
-}
+/** @deprecated Use ButtonType instead. Kept for backwards compatibility. */
+export const CustomSubmitButtonType = {
+    default: ButtonType.primary,
+    alternative: ButtonType.link,
+    search: ButtonType.search,
+    excel: ButtonType.excelAlt
+} as const;
 
-export interface ICustomSubmitButton extends IChildren {
+export type CustomSubmitButtonType = typeof CustomSubmitButtonType[keyof typeof CustomSubmitButtonType];
+
+export interface ICustomSubmitButton extends Omit<ICustomButton, "type" | "buttonType"> {
+    buttonType?: ButtonType;
     onButtonSubmit?: (data: any) => any;
-    buttonType?: CustomSubmitButtonType;
-    isLoading?: boolean;
 }
 
-export const CustomSubmitButton: React.FunctionComponent<ICustomSubmitButton & React.ButtonHTMLAttributes<HTMLButtonElement>> = ({
+export const CustomSubmitButton: React.FunctionComponent<ICustomSubmitButton & Omit<React.HTMLProps<HTMLButtonElement>, "type">> = ({
     onButtonSubmit,
-    buttonType = CustomSubmitButtonType.default,
-    isLoading,
-    children,
-    disabled,
-    title = "",
+    buttonType = ButtonType.primary,
     ...buttonProps
 }) => {
     const { handleSubmit } = useFormContext();
-    const tooltipRef = React.useRef<HTMLSpanElement>(null);
-    const icon = buttonType === CustomSubmitButtonType.search ? <FontAwesomeIcon icon={faSearch} /> : null;
-
-    React.useEffect(() => {
-        if (tooltipRef.current) {
-            const tooltip = new bootstrap.Tooltip(tooltipRef.current, {
-                title: isLoading ? "Laddar..." : title,
-                placement: "right",
-                html: true
-            });
-
-            return () => {
-                tooltip.dispose();
-            };
-        }
-    }, [isLoading, title]);
 
     return (
-        <span 
-            ref={tooltipRef} 
-            className={`d-inline-block ${isLoading || disabled ? "cursor-not-allowed" : ""}`}
-            data-bs-toggle="tooltip"
-        >
-            <button
-                {...buttonProps}
-                type="submit"
-                className={`btn btn-sm ${buttonType}`}
-                onClick={onButtonSubmit ? handleSubmit(onButtonSubmit) : undefined}
-                disabled={isLoading || disabled}
-            >
-                {isLoading ? (
-                    <>
-                        <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> {children}
-                    </>
-                ) : (
-                    <>{icon} {children}</>
-                )}
-            </button>
-        </span>
+        <CustomButton
+            {...buttonProps}
+            type="submit"
+            buttonType={buttonType}
+            onClick={onButtonSubmit ? handleSubmit(onButtonSubmit) : undefined}
+        />
     );
 };

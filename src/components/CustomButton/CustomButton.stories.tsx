@@ -1,5 +1,7 @@
 import * as React from 'react';
 import { CustomButton, ButtonType } from './CustomButton';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHamburger } from '@fortawesome/free-solid-svg-icons';
 
 export default {
   title: 'Components/CustomButton',
@@ -17,6 +19,7 @@ export const Edit = () => <CustomButton buttonText="Edit" buttonType={ButtonType
 export const EditAlt = () => <CustomButton buttonText="Edit" buttonType={ButtonType.editAlt} />;
 export const Excel = () => <CustomButton buttonText="Exportera till Excel" buttonType={ButtonType.excel} />;
 export const ExcelAlt = () => <CustomButton buttonText="Exportera till Excel" buttonType={ButtonType.excelAlt} />;
+export const ExcelOutline = () => <CustomButton buttonText="Exportera till Excel" buttonType={ButtonType.excelOutline} />;
 export const Pdf = () => <CustomButton buttonText="Pdf" buttonType={ButtonType.pdf} />;
 export const Success = () => <CustomButton buttonText="Success" buttonType={ButtonType.success} />;
 export const Warning = () => <CustomButton buttonText="Warning" buttonType={ButtonType.warning} />;
@@ -39,4 +42,10 @@ export const DisabledWithTooltip = () => (
     title="This action is currently unavailable"
     disabled
   />
+);
+
+export const WithChildren = () => (
+  <CustomButton buttonText="With Children" buttonType={ButtonType.general}>
+    <span><b>Child</b> Element <FontAwesomeIcon icon={faHamburger} /></span>
+  </CustomButton>
 );

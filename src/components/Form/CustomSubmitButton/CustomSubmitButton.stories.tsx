@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { CustomSubmitButton, CustomSubmitButtonType } from './CustomSubmitButton';
 import { Form } from '../Form';
+import { ButtonType } from '../../CustomButton/CustomButton';
 
 export default {
   title: 'Form/CustomSubmitButton',
@@ -44,6 +45,20 @@ export const Search = () => {
     <Form onSubmit={onSubmit}>
       <CustomSubmitButton buttonType={CustomSubmitButtonType.search}>
         Sök
+      </CustomSubmitButton>
+    </Form>
+  );
+};
+
+export const Excel = () => {
+  const onSubmit = (data: any) => {
+    console.log("Form Submitted:", data);
+  };
+
+  return (
+    <Form onSubmit={onSubmit}>
+      <CustomSubmitButton buttonType={ButtonType.excelAlt} >
+        Export To Excel
       </CustomSubmitButton>
     </Form>
   );

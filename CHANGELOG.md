@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.0.55
+* `CustomSubmitButton` is now a wrapper around `CustomButton` and shares its styling, icons, tooltip and loading state.
+* `CustomButton`: Added `type` prop (defaults to `"button"`), renders `children` when provided, `buttonText` is now optional and tooltips support HTML.
+* `ButtonType`: Added `primary`, `link` and `search`.
+* `CustomSubmitButtonType` is deprecated in favor of `ButtonType` but still works.
+* new button type `excelOutline` 
+
 ## v2.0.54 
 * Added `disabled` to `ClearButton`
 * Changed design for alternative excel button 

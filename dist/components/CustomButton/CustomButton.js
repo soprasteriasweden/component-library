@@ -10,9 +10,9 @@ var __rest = (this && this.__rest) || function (s, e) {
     return t;
 };
 import * as React from "react";
+import { Tooltip } from "bootstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faPen, faDownload, faFilePdf, faFileExcel, faTrash } from '@fortawesome/free-solid-svg-icons';
-import * as bootstrap from "bootstrap";
+import { faPlus, faPen, faDownload, faFilePdf, faFileExcel, faTrash, faSearch } from '@fortawesome/free-solid-svg-icons';
 export var ButtonType;
 (function (ButtonType) {
     ButtonType["create"] = "btn-primary btn-create";
@@ -23,24 +23,30 @@ export var ButtonType;
     ButtonType["download"] = "btn-primary btn-download";
     ButtonType["pdf"] = "btn-primary btn-pdf";
     ButtonType["excel"] = "btn-primary btn-excel";
-    ButtonType["excelAlt"] = "text-secondary-emphasis px-0 border-0";
+    ButtonType["excelAlt"] = "text-secondary px-0 border-0";
+    ButtonType["excelOutline"] = "btn-outline-primary";
     ButtonType["general"] = "btn-outline-dark";
     ButtonType["success"] = "btn-success";
     ButtonType["warning"] = "btn-warning";
     ButtonType["delete"] = "btn-danger";
     ButtonType["deleteAlt"] = "btn-outline-danger";
+    ButtonType["primary"] = "btn-primary";
+    ButtonType["default"] = "btn-primary";
+    ButtonType["link"] = "btn-link";
+    ButtonType["search"] = "btn-outline-secondary btn-search";
 })(ButtonType || (ButtonType = {}));
 export const CustomButton = (props) => {
-    const { buttonType, buttonText, isLoading, children, disabled, title = "", tooltipPlacement = "right" } = props, buttonProps = __rest(props, ["buttonType", "buttonText", "isLoading", "children", "disabled", "title", "tooltipPlacement"]);
+    const { buttonType, buttonText, isLoading, children, disabled, title = "", tooltipPlacement = "right", type = "button" } = props, buttonProps = __rest(props, ["buttonType", "buttonText", "isLoading", "children", "disabled", "title", "tooltipPlacement", "type"]);
     const tooltipRef = React.useRef(null);
     React.useEffect(() => {
         const tooltipTitle = isLoading ? "Laddar..." : title;
         if (!tooltipRef.current || !tooltipTitle) {
             return;
         }
-        const tooltip = new bootstrap.Tooltip(tooltipRef.current, {
+        const tooltip = new Tooltip(tooltipRef.current, {
             title: tooltipTitle,
-            placement: tooltipPlacement
+            placement: tooltipPlacement,
+            html: true
         });
         return () => {
             tooltip.dispose();
@@ -55,8 +61,10 @@ export const CustomButton = (props) => {
         [ButtonType.pdf]: React.createElement(FontAwesomeIcon, { icon: faFilePdf }),
         [ButtonType.excel]: React.createElement(FontAwesomeIcon, { icon: faFileExcel }),
         [ButtonType.excelAlt]: React.createElement(FontAwesomeIcon, { icon: faFileExcel }),
+        [ButtonType.excelOutline]: React.createElement(FontAwesomeIcon, { icon: faFileExcel }),
         [ButtonType.delete]: React.createElement(FontAwesomeIcon, { icon: faTrash }),
-        [ButtonType.deleteAlt]: React.createElement(FontAwesomeIcon, { icon: faTrash })
+        [ButtonType.deleteAlt]: React.createElement(FontAwesomeIcon, { icon: faTrash }),
+        [ButtonType.search]: React.createElement(FontAwesomeIcon, { icon: faSearch })
     };
     const renderIcon = (buttonType) => {
         return iconMap[buttonType] || null;
@@ -68,9 +76,8 @@ export const CustomButton = (props) => {
     };
     const resolvedButtonText = buttonText || defaultTextMap[buttonType] || "";
     return (React.createElement("span", { ref: tooltipRef, className: `d-inline-block ${isLoading || disabled ? "cursor-not-allowed" : ""}`, "data-bs-toggle": "tooltip", "data-bs-placement": tooltipPlacement },
-        React.createElement("button", Object.assign({}, buttonProps, { type: "button", className: `btn btn-sm ${buttonType}`, disabled: isLoading || disabled }),
+        React.createElement("button", Object.assign({}, buttonProps, { type: type, className: `btn btn-sm ${buttonType}`, disabled: isLoading || disabled }),
             isLoading && React.createElement("span", { className: "spinner-border spinner-border-sm", role: "status", "aria-hidden": "true" }),
             renderIcon(buttonType),
-            " ",
-            resolvedButtonText)));
+            " ", children !== null && children !== void 0 ? children : resolvedButtonText)));
 };

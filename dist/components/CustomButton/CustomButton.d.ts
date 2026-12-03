@@ -8,16 +8,22 @@ export declare enum ButtonType {
     download = "btn-primary btn-download",
     pdf = "btn-primary btn-pdf",
     excel = "btn-primary btn-excel",
-    excelAlt = "text-secondary-emphasis px-0 border-0",
+    excelAlt = "text-secondary px-0 border-0",
+    excelOutline = "btn-outline-primary",
     general = "btn-outline-dark",
     success = "btn-success",
     warning = "btn-warning",
     delete = "btn-danger",
-    deleteAlt = "btn-outline-danger"
+    deleteAlt = "btn-outline-danger",
+    primary = "btn-primary",
+    default = "btn-primary",
+    link = "btn-link",
+    search = "btn-outline-secondary btn-search"
 }
 export interface ICustomButton {
     buttonType: ButtonType;
-    buttonText: string;
+    buttonText?: string;
+    type?: "button" | "submit" | "reset";
     isLoading?: boolean;
     tooltipPlacement?: "top" | "bottom" | "left" | "right";
 }

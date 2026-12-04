@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.56
+* `.card-header` styling is now updated for better centring of children
+
 ## v2.0.55
 * `CustomSubmitButton` is now a wrapper around `CustomButton` and shares its styling, icons, tooltip and loading state.
 * `CustomButton`: Added `type` prop (defaults to `"button"`), renders `children` when provided, `buttonText` is now optional and tooltips support HTML.

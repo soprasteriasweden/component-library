@@ -12,39 +12,37 @@ const dropdownItems: IListItem[] = [
 export default function FlexDemo() {
     return (
         <>
-            <div className="container">
-                <h2>Bootstrap flex grid</h2>
+            <Form onSubmit={(e) => e.preventDefault()}>
+                <div className="container d-flex flex-column gap-2 p-2 mb-2 bg-light border border-primary">
+                    <h3 className="h5 m-0">rows example with components</h3>
 
-
-                <h3 className="h5 mt-4">rows example with components</h3>
-                <Form onSubmit={(e) => e.preventDefault()}>
-                    <div className="container d-flex flex-column gap-2 p-2 bg-light">
-                        <div className="row mt-2">
-                            <div className="col-6">
-                                <TextInput name="firstName" label="Förnamn" placeholder="Ange förnamn" inlineLabel />
-                            </div>
-                            <div className="col-6">
-                                <TextInput name="lastName" label="Efternamn" placeholder="Ange efternamn" inlineLabel />
-                            </div>
+                    <div className="row mt-2">
+                        <div className="col-6">
+                            <TextInput name="firstName" label="Förnamn" placeholder="Ange förnamn" inlineLabel />
                         </div>
-                        <div className="row">
-                            <div className="col-6">
-                                <Dropdown name="example.dropdown" label="Dropdown" items={dropdownItems} getItemLabel={(item) => item.text} placeholder="Välj från listan" inlineLabel />
-                            </div>
-                            <div className="col-6">
-                                <CustomDatePicker name="startDate" label="Startdatum" inlineLabel />
-                            </div>
-                        </div>
-                        <div className="row p-1">
-                            <div className="d-flex col-12 justify-content-end gap-2">
-                                <CustomButton buttonType={ButtonType.create}>save</CustomButton>
-                                <CustomButton buttonType={ButtonType.warning}>clear</CustomButton>
-                                <CustomButton buttonType={ButtonType.excelOutline}>Export</CustomButton>
-                            </div>
+                        <div className="col-6">
+                            <TextInput name="lastName" label="Efternamn" placeholder="Ange efternamn" inlineLabel />
                         </div>
                     </div>
-                </Form>
-
+                    <div className="row">
+                        <div className="col-6">
+                            <Dropdown name="example.dropdown" label="Dropdown" items={dropdownItems} getItemLabel={(item) => item.text} placeholder="Välj från listan" inlineLabel />
+                        </div>
+                        <div className="col-6">
+                            <CustomDatePicker name="startDate" label="Startdatum" inlineLabel />
+                        </div>
+                    </div>
+                    <div className="row p-1">
+                        <div className="d-flex col-12 justify-content-end gap-2">
+                            <CustomButton buttonType={ButtonType.create}>save</CustomButton>
+                            <CustomButton buttonType={ButtonType.warning}>clear</CustomButton>
+                            <CustomButton buttonType={ButtonType.excelOutline}>Export</CustomButton>
+                        </div>
+                    </div>
+                </div>
+            </Form>
+            <div className="container">
+                <h2>Bootstrap flex grid</h2>
                 <h3 className="h5 mt-4">Regular row</h3>
                 <div className="row flex-row bg-light border">
                     <div className="col-4"><div className="p-3 bg-light border">Column 1</div></div>

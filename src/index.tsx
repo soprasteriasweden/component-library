@@ -20,6 +20,7 @@ import { HyperLink } from "./components/Link/HyperLink";
 import { ContentCard, defaultFormatFileSize, type ContentCardProps, type ContentCardDocument, type ContentCardLink, type ContentCardColors } from "./components/ContentCard/ContentCard";
 import { Tooltip } from "./components/Tooltip/Tooltip";
 import "./assets/styles/Common.scss";
+import FlexDemo from "./components/FlexDemo/FlexDemo";
 
 export {
     Form,
@@ -83,7 +84,8 @@ export {
     ZipCodeInput,
     PhoneNumberInput,
     NameInput,
-    BooleanQuestionGroup
+    BooleanQuestionGroup,
+    FlexDemo
 }
 
 export type { ITableLinkCell, IMainNavigationLink, IMainNavigationMenu, ContentCardProps, ContentCardDocument, ContentCardLink, ContentCardColors };

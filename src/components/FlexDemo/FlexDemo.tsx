@@ -35,8 +35,8 @@ export default function FlexDemo() {
                                 <CustomDatePicker name="startDate" label="Startdatum" inlineLabel />
                             </div>
                         </div>
-                        <div className="row flex-row-reverse p-1">
-                            <div className="d-flex col justify-content-end gap-2">
+                        <div className="row p-1">
+                            <div className="d-flex col-12 justify-content-end gap-2">
                                 <CustomButton buttonType={ButtonType.create}>save</CustomButton>
                                 <CustomButton buttonType={ButtonType.warning}>clear</CustomButton>
                                 <CustomButton buttonType={ButtonType.excelOutline}>Export</CustomButton>

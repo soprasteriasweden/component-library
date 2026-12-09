@@ -25,6 +25,20 @@ export const InlineLabel = () => (
     </MemoryRouter>
 );
 
+export const WithOptionalText = () => (
+    <MemoryRouter>
+        <div>
+            <FormLink
+                name="optionalTextLink"
+                label="Länk med valfri text"
+                linkText="Klicka här"
+                to="/valfri"
+                optionalText="(Utfärdat 26-12-09)"
+            />
+        </div>
+    </MemoryRouter>
+);
+
 export const WithClickHandler = () => (
     <MemoryRouter>
         <FormLink
@@ -37,5 +51,20 @@ export const WithClickHandler = () => (
                 console.log("FormLink clicked");
             }}
         />
+    </MemoryRouter>
+);
+
+export const InlineWithOptionalText = () => (
+    <MemoryRouter>
+       <div>
+           <FormLink
+               name="optionalTextLink"
+               label="Länk med valfri text"
+               linkText="Klicka här"
+               to="/valfri"
+                optionalText="(Utfärdat 26-12-09)"
+                inlineLabel={true}
+           />
+       </div>
     </MemoryRouter>
 );

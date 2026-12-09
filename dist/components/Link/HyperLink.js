@@ -15,7 +15,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink, faExternalLink } from "@fortawesome/free-solid-svg-icons";
 import "../../assets/styles/HyperLink.style.scss";
 export const HyperLink = (_a) => {
-    var { linkText, openInNewTab = false, disabled = false, className = "", showIcon = true, ariaLabel, onClick } = _a, destination = __rest(_a, ["linkText", "openInNewTab", "disabled", "className", "showIcon", "ariaLabel", "onClick"]);
+    var { linkText, openInNewTab = false, disabled = false, className = "", showIcon = true, ariaLabel, onClick, optionalText } = _a, destination = __rest(_a, ["linkText", "openInNewTab", "disabled", "className", "showIcon", "ariaLabel", "onClick", "optionalText"]);
     const content = (React.createElement(React.Fragment, null,
         showIcon && (React.createElement("span", { className: "hyper-link__icon", "aria-hidden": true },
             React.createElement(FontAwesomeIcon, { icon: openInNewTab ? faExternalLink : faLink }))),
@@ -28,10 +28,13 @@ export const HyperLink = (_a) => {
         rel: openInNewTab ? "noopener noreferrer" : undefined
     };
     if (disabled) {
-        return (React.createElement("span", { className: `hyper-link hyper-link--disabled ${className}`.trim(), "aria-disabled": "true" }, content));
+        return (React.createElement(React.Fragment, null,
+            React.createElement("span", { className: `hyper-link hyper-link--disabled ${className}`.trim(), "aria-disabled": "true" }, content)));
     }
     if (destination.href !== undefined) {
         return (React.createElement("a", Object.assign({ href: destination.href }, commonProps), content));
     }
-    return (React.createElement(NavLink, Object.assign({ to: destination.to }, commonProps), content));
+    return (React.createElement("div", { className: "d-flex gap-1" },
+        React.createElement(NavLink, Object.assign({ to: destination.to }, commonProps), content),
+        optionalText && React.createElement("span", null, optionalText)));
 };

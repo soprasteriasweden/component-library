@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.57
+* add optional text support to FormLink and HyperLink components
+
 ## v2.0.56
 * `.card-header` styling is now updated for better centring of children
 

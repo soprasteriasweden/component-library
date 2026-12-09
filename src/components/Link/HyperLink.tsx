@@ -12,6 +12,7 @@ interface IHyperLinkCommon {
     showIcon?: boolean;
     ariaLabel?: string;
     onClick?: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
+    optionalText?: string;
 }
 
 type HyperLinkDestination =
@@ -26,7 +27,7 @@ type HyperLinkDestination =
 
 export type IHyperLink = IHyperLinkCommon & HyperLinkDestination;
 
-export const HyperLink: React.FunctionComponent<IHyperLink> = ({ linkText, openInNewTab = false, disabled = false, className = "", showIcon = true, ariaLabel, onClick, ...destination }) => {
+export const HyperLink: React.FunctionComponent<IHyperLink> = ({ linkText, openInNewTab = false, disabled = false, className = "", showIcon = true, ariaLabel, onClick, optionalText, ...destination }) => {
     const content = (
         <>
             {showIcon && (
@@ -48,12 +49,14 @@ export const HyperLink: React.FunctionComponent<IHyperLink> = ({ linkText, openI
 
     if (disabled) {
         return (
-            <span
-                className={`hyper-link hyper-link--disabled ${className}`.trim()}
-                aria-disabled="true"
-            >
-                {content}
-            </span>
+            <>
+                <span
+                    className={`hyper-link hyper-link--disabled ${className}`.trim()}
+                    aria-disabled="true"
+                >
+                    {content}
+                </span>
+            </>
         );
     }
 
@@ -66,8 +69,11 @@ export const HyperLink: React.FunctionComponent<IHyperLink> = ({ linkText, openI
     }
 
     return (
-        <NavLink to={destination.to} {...commonProps}>
-            {content}
-        </NavLink>
+        <div className="d-flex gap-1">
+            <NavLink to={destination.to} {...commonProps}>
+                {content}
+            </NavLink>
+            {optionalText && <span>{optionalText}</span>}
+        </div>
     );
 };

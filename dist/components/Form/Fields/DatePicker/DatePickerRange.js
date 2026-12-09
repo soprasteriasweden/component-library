@@ -60,7 +60,7 @@ export const DatePickerRange = ({ name, nameSecondary, label, labelSecondary, cl
     };
     const errorType = (_a = getNestedObjectValue(errors, name)) === null || _a === void 0 ? void 0 : _a.type;
     const errorTypeSecondary = (_b = getNestedObjectValue(errors, nameSecondary)) === null || _b === void 0 ? void 0 : _b.type;
-    const labelClassName = inlineLabel ? `col-${labelCol} col-form-label` : "";
+    const labelClassName = inlineLabel ? `col-${labelCol} col-form-label col-form-label-sm` : "";
     return (React.createElement("div", { className: `${className} form-group ${inlineLabel ? "row" : ""}` },
         labelSecondary ? (
         // Two labels: one per input, so each date field is individually labelled

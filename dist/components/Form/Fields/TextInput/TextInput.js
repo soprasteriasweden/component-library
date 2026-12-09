@@ -28,7 +28,7 @@ export const TextInput = ({ label, name, className, disabled, inlineLabel, requi
     };
     const errorType = (_b = getNestedObjectValue(errors, name)) === null || _b === void 0 ? void 0 : _b.type;
     return (React.createElement("div", { className: className + " form-group " + (inlineLabel ? "row" : "") },
-        React.createElement("label", { htmlFor: name, className: inlineLabel ? `col-${labelCol} col-form-label` : "" },
+        React.createElement("label", { htmlFor: name, className: inlineLabel ? `col-${labelCol} col-form-label${readonly ? "" : " col-form-label-sm"}` : "" },
             label,
             label && label !== "" ? ":" : "",
             required && (readonly === false || readonly === undefined) ? "*" : ""),

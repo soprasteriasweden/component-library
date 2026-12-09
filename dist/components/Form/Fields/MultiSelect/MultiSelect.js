@@ -5,12 +5,13 @@ import { SelectStyles } from "../../../MenuList/MenuList";
 import { getNestedObjectValue } from "../../../../utils/utils";
 import { InputIconTooltip } from "../TooltipItem/InputIconTooltip";
 import { faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
-export const MultiSelect = ({ values, defaultValue, labelCol, inputCol, name, onValueChange, isLoading, isMultiple, label, required, placeholder, disabled, isClearable, resetValue, tooltipDescription }) => {
+export const MultiSelect = ({ values, defaultValue, labelCol, inputCol, name, onValueChange, isLoading, isMultiple, label, required, requiredValidationMessage, placeholder, disabled, isClearable, resetValue, tooltipDescription }) => {
     var _a;
-    const { register, unregister, setValue, formState: { errors } } = useFormContext();
+    const { register, unregister, setValue, formState: { errors, isSubmitted } } = useFormContext();
     const [selectedValue, setSelectedValue] = React.useState();
     const [options, setOptions] = React.useState([]);
     var selectRef = React.useRef();
+    const isResetting = React.useRef(false);
     React.useEffect(() => {
         register(name, { required: required });
         return () => {
@@ -51,23 +52,27 @@ export const MultiSelect = ({ values, defaultValue, labelCol, inputCol, name, on
     }, [resetValue]);
     const handleResetValue = () => {
         if (selectRef === null || selectRef === void 0 ? void 0 : selectRef.current) {
+            isResetting.current = true;
             selectRef.current.clearValue();
+            isResetting.current = false;
             setValue(name, undefined);
             setSelectedValue(undefined);
         }
     };
     const onChange = (selectedOption) => {
+        // Revalidate after the first submit (like react-hook-form's default reValidateMode) so the required message follows the selection.
+        const setValueOptions = { shouldValidate: isSubmitted && !isResetting.current };
         if (selectedOption) {
             if (isMultiple) {
                 var values = selectedOption.map((option) => { return option.value; });
-                setValue(name, values);
+                setValue(name, values, setValueOptions);
                 setSelectedValue(selectedOption);
                 if (onValueChange) {
                     onValueChange(values);
                 }
             }
             else {
-                setValue(name, selectedOption.value);
+                setValue(name, selectedOption.value, setValueOptions);
                 setSelectedValue(selectedOption);
                 if (onValueChange) {
                     onValueChange(selectedOption.value);
@@ -75,7 +80,7 @@ export const MultiSelect = ({ values, defaultValue, labelCol, inputCol, name, on
             }
         }
         else {
-            setValue(name, isMultiple ? undefined : undefined);
+            setValue(name, isMultiple ? undefined : undefined, setValueOptions);
             setSelectedValue(isMultiple ? undefined : undefined);
             if (onValueChange) {
                 onValueChange(isMultiple ? undefined : undefined);
@@ -97,5 +102,5 @@ export const MultiSelect = ({ values, defaultValue, labelCol, inputCol, name, on
                             stringify: (option) => `${option.label}`
                         }), styles: SelectStyles, options: options, value: selectedValue, onChange: (selectedOption) => onChange(selectedOption), isLoading: isLoading, loadingMessage: () => "Laddar", isMulti: isMultiple, isDisabled: disabled === true })),
                 tooltipDescription && (React.createElement(InputIconTooltip, { description: tooltipDescription, icon: faQuestionCircle }))),
-            React.createElement("span", { className: "text-danger" }, errorType === "required" && "Välj minst ett värde"))));
+            React.createElement("span", { className: "text-danger" }, errorType === "required" && (requiredValidationMessage || "Välj minst ett värde")))));
 };

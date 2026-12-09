@@ -90,7 +90,7 @@ export const DatePickerRange: React.FunctionComponent<IDatePickerRange> = ({
     const errorType = getNestedObjectValue(errors, name)?.type;
     const errorTypeSecondary = getNestedObjectValue(errors, nameSecondary)?.type;
 
-    const labelClassName = inlineLabel ? `col-${labelCol} col-form-label` : "";
+    const labelClassName = inlineLabel ? `col-${labelCol} col-form-label col-form-label-sm` : "";
 
     return (
         <div className={`${className} form-group ${inlineLabel ? "row" : ""}`}>

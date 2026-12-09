@@ -134,6 +134,7 @@ export interface IMultiSelect extends IColumnPlacement {
     isLoading?: boolean;
     isMultiple?: boolean;
     required?: boolean;
+    requiredValidationMessage?: string;
     placeholder?: string;
     disabled?: boolean;
     isClearable?: boolean;

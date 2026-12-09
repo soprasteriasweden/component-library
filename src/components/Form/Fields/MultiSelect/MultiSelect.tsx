@@ -7,12 +7,13 @@ import { getNestedObjectValue } from "../../../../utils/utils";
 import { InputIconTooltip } from "../TooltipItem/InputIconTooltip";
 import { faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 
-export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, defaultValue, labelCol, inputCol, name, onValueChange, isLoading, isMultiple, label, required, placeholder, disabled, isClearable, resetValue, tooltipDescription }) => {
+export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, defaultValue, labelCol, inputCol, name, onValueChange, isLoading, isMultiple, label, required, requiredValidationMessage, placeholder, disabled, isClearable, resetValue, tooltipDescription }) => {
 
-    const { register, unregister, setValue, formState: { errors } } = useFormContext();
+    const { register, unregister, setValue, formState: { errors, isSubmitted } } = useFormContext();
     const [selectedValue, setSelectedValue] = React.useState<IOption | IOption[]>();
     const [options, setOptions] = React.useState<IOption[]>([])
     var selectRef = React.useRef<any>();
+    const isResetting = React.useRef(false);
 
     interface IOption {
         value: string;
@@ -66,24 +67,29 @@ export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, def
 
     const handleResetValue = () => {
         if (selectRef?.current) {
+            isResetting.current = true;
             selectRef.current.clearValue();
+            isResetting.current = false;
             setValue(name, undefined);
             setSelectedValue(undefined);
         }
     }
 
     const onChange = (selectedOption: any | null) => {
+        // Revalidate after the first submit (like react-hook-form's default reValidateMode) so the required message follows the selection.
+        const setValueOptions = { shouldValidate: isSubmitted && !isResetting.current };
+
         if (selectedOption) {
             if (isMultiple) {
                 var values = selectedOption.map((option: any) => { return option.value })
-                setValue(name, values);
+                setValue(name, values, setValueOptions);
                 setSelectedValue(selectedOption);
                 if (onValueChange) {
                     onValueChange(values);
                 }
             }
             else {
-                setValue(name, selectedOption.value);
+                setValue(name, selectedOption.value, setValueOptions);
                 setSelectedValue(selectedOption);
                 if (onValueChange) {
                     onValueChange(selectedOption.value);
@@ -91,7 +97,7 @@ export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, def
             }
         }
         else {
-            setValue(name, isMultiple ? undefined : undefined);
+            setValue(name, isMultiple ? undefined : undefined, setValueOptions);
             setSelectedValue(isMultiple ? undefined : undefined);
             if (onValueChange) {
                 onValueChange(isMultiple ? undefined : undefined);
@@ -132,7 +138,7 @@ export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, def
                         />
                     )}
                 </div>
-                <span className="text-danger">{errorType === "required" && "Välj minst ett värde"}</span>
+                <span className="text-danger">{errorType === "required" && (requiredValidationMessage || "Välj minst ett värde")}</span>
             </div>
         </div>
     )

@@ -8,6 +8,7 @@ interface IHyperLinkCommon {
     showIcon?: boolean;
     ariaLabel?: string;
     onClick?: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
+    optionalText?: string;
 }
 type HyperLinkDestination = {
     to: string | {

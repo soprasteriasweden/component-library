@@ -32,6 +32,12 @@ export const WithoutIcon = () =>
         />
     );
 
+export const WithOptionalText = () =>
+    withRouter(
+        <HyperLink linkText="Länk med valfri text" to="/test/1" optionalText="(utfärdat 26-12-02)"
+        />
+    );
+
 export const ObjectPath = () =>
     withRouter(
         <HyperLink linkText="Länk med pathname" to={{ pathname: "/test/123" }}

@@ -257,6 +257,7 @@ export interface IFormLink extends IColumnPlacement, IInputPosition {
     to: string;
     className?: string | undefined;
     onClick?: (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
+    optionalText?: string;
 }
 
 export interface IBooleanQuestionGroup extends IFormInputBaseWithValidation, IColumnPlacement {

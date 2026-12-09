@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.58
+* TextInput and DatePickerRange: Match inline label sizing to the small inputs using Bootstrap's `col-form-label-sm`, keeping labels aligned before and after validation. Stacked labels and readonly TextInput layouts are unchanged.
+* MultiSelect: Added optional `requiredValidationMessage` prop to override the default required message ("Välj minst ett värde"). Existing implementations remain unaffected.
+* MultiSelect: The field is now revalidated when the selection changes after the form has been submitted, so the required message disappears as soon as a value is selected (and reappears if it is cleared). Validation is still not shown before the first submit, and resetting via `resetValue` or the clear-form button does not trigger validation.
+
 ## v2.0.57
 * add optional text support to FormLink and HyperLink components
 

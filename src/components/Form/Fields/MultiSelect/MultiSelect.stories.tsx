@@ -85,3 +85,14 @@ MultiSelectWithTooltip.args = {
   isClearable: true,
   tooltipDescription: "This is a tooltip description."
 };
+
+export const RequiredWithCustomValidationMessage = Template.bind({});
+RequiredWithCustomValidationMessage.args = {
+  label: 'Välj alternativ',
+  name: "requiredWithCustomValidationMessage",
+  isMultiple: true,
+  values: mockListItems,
+  isClearable: true,
+  required: true,
+  requiredValidationMessage: "Du måste välja minst ett alternativ"
+};

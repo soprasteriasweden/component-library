@@ -24,6 +24,11 @@ export const Dropdown = ({ items, defaultValue, labelCol, inputCol, name, isLoad
     React.useEffect(() => {
         handleResetValue();
     }, [resetValue]);
+    React.useEffect(() => {
+        if (disabled === true) {
+            handleResetValue();
+        }
+    }, [disabled]);
     const handleResetValue = () => {
         if (selectRef === null || selectRef === void 0 ? void 0 : selectRef.current) {
             selectRef.current.clearValue();
@@ -85,6 +90,6 @@ export const Dropdown = ({ items, defaultValue, labelCol, inputCol, name, isLoad
                     ignoreAccents: false,
                     matchFrom: 'any',
                     stringify: option => `${option.label}`
-                }), options: options, isOptionSelected: (option) => option.selected === true, value: selectedValue, onChange: (selectedOption) => onChange(selectedOption), components: useFixedListItemHeight ? { MenuList } : undefined, styles: useFixedListItemHeight ? SelectStyles : undefined, isDisabled: disabled === true || (disabled === undefined && defaultValue !== undefined && (options === null || options === void 0 ? void 0 : options.length) === 0), isClearable: isClearable !== undefined ? isClearable : true, classNamePrefix: "custom-dropdown-styling" }),
+                }), options: options, isOptionSelected: (option) => option.value === (selectedValue === null || selectedValue === void 0 ? void 0 : selectedValue.value), value: selectedValue, onChange: (selectedOption) => onChange(selectedOption), components: useFixedListItemHeight ? { MenuList } : undefined, styles: useFixedListItemHeight ? SelectStyles : undefined, isDisabled: disabled === true || (disabled === undefined && defaultValue !== undefined && (options === null || options === void 0 ? void 0 : options.length) === 0), isClearable: isClearable !== undefined ? isClearable : true, classNamePrefix: "custom-dropdown-styling" }),
             React.createElement("span", { className: "text-danger" }, errorType === "required" && (errorMessage ? errorMessage : label + " måste anges")))));
 };

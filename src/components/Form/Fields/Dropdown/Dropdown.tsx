@@ -53,6 +53,12 @@ export const Dropdown: React.FC<IDropdown> = ({
         handleResetValue();
     }, [resetValue])
 
+    React.useEffect(() => {
+        if (disabled === true) {
+            handleResetValue();
+        }
+    }, [disabled])
+
     const handleResetValue = () => {
         if (selectRef?.current) {
             selectRef.current.clearValue();
@@ -126,7 +132,7 @@ export const Dropdown: React.FC<IDropdown> = ({
                         stringify: option => `${option.label}`
                     })}
                     options={options}
-                    isOptionSelected={(option: IOption) => option.selected === true}
+                    isOptionSelected={(option: IOption) => option.value === selectedValue?.value}
                     value={selectedValue}
                     onChange={(selectedOption: any) => onChange(selectedOption)}
                     components={useFixedListItemHeight ? { MenuList } : undefined}

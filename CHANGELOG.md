@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.59
+* Dropdown: The field now clears when it becomes disabled, and option selection is matched by value to keep the selected state consistent.
+
 ## v2.0.58
 * TextInput and DatePickerRange: Match inline label sizing to the small inputs using Bootstrap's `col-form-label-sm`, keeping labels aligned before and after validation. Stacked labels and readonly TextInput layouts are unchanged.
 * MultiSelect: Added optional `requiredValidationMessage` prop to override the default required message ("Välj minst ett värde"). Existing implementations remain unaffected.

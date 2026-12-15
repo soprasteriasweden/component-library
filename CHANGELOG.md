@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.60
+* `TabView`: New accessible tab component with keyboard navigation (arrow keys, Home, End). Works controlled (`activeTabId`/`onTabChange`) or uncontrolled, keeps inactive panels mounted by default so form fields keep their values, and tabs can be marked `invalid`, `disabled` or show a `badge`. Unlike `Tabs`.
+* `SectionCard`: New titled section with an optional description, actions, `nested` style, `invalid` state and `collapsible` behaviour.
+* `DescriptionList`: New label/value list for read-only details with an empty-value fallback and a configurable label width.
+* `TagList`: New list of pill shaped tags for presenting several values, for example residence types.
+
 ## v2.0.59
 * Dropdown: The field now clears when it becomes disabled, and option selection is matched by value to keep the selected state consistent.
 

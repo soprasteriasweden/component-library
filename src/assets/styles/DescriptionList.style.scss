@@ -1,0 +1,40 @@
+.description-list {
+    margin: 0;
+
+    &__row {
+        border-bottom: 1px solid #eeeeee;
+        display: grid;
+        gap: 0.25rem 1.5rem;
+        grid-template-columns: var(--description-list-label-width, 14rem) minmax(0, 1fr);
+        padding: 0.75rem 0;
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        &:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+    }
+
+    &__label {
+        font-weight: bold;
+        margin: 0;
+    }
+
+    &__value {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    &__empty {
+        color: #6c757d;
+    }
+
+    @media (max-width: 575.98px) {
+        &__row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

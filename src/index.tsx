@@ -19,6 +19,10 @@ import { FormDownloadButton } from "./components/FormDownloadButton/FormDownload
 import { HyperLink } from "./components/Link/HyperLink";
 import { ContentCard, defaultFormatFileSize, type ContentCardProps, type ContentCardDocument, type ContentCardLink, type ContentCardColors } from "./components/ContentCard/ContentCard";
 import { Tooltip } from "./components/Tooltip/Tooltip";
+import { TabView, type TabViewProps, type TabViewItem } from "./components/TabView/TabView";
+import { SectionCard, type SectionCardProps } from "./components/SectionCard/SectionCard";
+import { DescriptionList, type DescriptionListProps, type DescriptionListItem } from "./components/DescriptionList/DescriptionList";
+import { TagList, type TagListProps, type TagListItem } from "./components/TagList/TagList";
 import "./assets/styles/Common.scss";
 
 export {
@@ -83,7 +87,11 @@ export {
     ZipCodeInput,
     PhoneNumberInput,
     NameInput,
-    BooleanQuestionGroup
+    BooleanQuestionGroup,
+    TabView,
+    SectionCard,
+    DescriptionList,
+    TagList
 }
 
-export type { ITableLinkCell, IMainNavigationLink, IMainNavigationMenu, ContentCardProps, ContentCardDocument, ContentCardLink, ContentCardColors };
+export type { ITableLinkCell, IMainNavigationLink, IMainNavigationMenu, ContentCardProps, ContentCardDocument, ContentCardLink, ContentCardColors, TabViewProps, TabViewItem, SectionCardProps, DescriptionListProps, DescriptionListItem, TagListProps, TagListItem };

@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.61
+* Add `CustomConfirmationModal` that can serve as a delete or basic confirmation modal. It takes `ButtonType` and `SubmitText` to determin the style of the button and  
+ 
 ## v2.0.60
 * `TabView`: New accessible tab component with keyboard navigation (arrow keys, Home, End). Works controlled (`activeTabId`/`onTabChange`) or uncontrolled, keeps inactive panels mounted by default so form fields keep their values, and tabs can be marked `invalid`, `disabled` or show a `badge`. Unlike `Tabs`.
 * `SectionCard`: New titled section with an optional description, actions, `nested` style, `invalid` state and `collapsible` behaviour.

@@ -18,7 +18,7 @@ export enum ModalSize {
     fullXl = "modal-fullscreen-xl-down",
 }
 
-interface IModal extends IChildren {
+export interface IModal extends IChildren {
     header: string;
     modalId: string;
     isOpen: boolean;

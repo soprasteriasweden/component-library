@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.64
+* Added a link to the change log from the readme file for easier access
+
 ## v2.0.63
 * Set zIndex: 1000 in the shared SelectStyles because the open dropdown menu has react-select's default z-index: 1. The active tab in TabView is positioned with z-index: 1, and it comes later in the page. It therefore paints on top of the menu.
 * `DatePickerRange`: Set both calendar popups to `z-index: 1000` so they appear above positioned elements such as active tabs.

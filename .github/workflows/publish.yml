@@ -1,0 +1,61 @@
+name: Publish to npm
+
+# Runs after every merge to the release branch. Publishes the version in package.json
+# if the developer has increased it, otherwise raises the patch version first.
+on:
+  push:
+    branches: [release-v2.0.0]
+  workflow_dispatch:
+
+# Never run two releases at the same time; queue them instead.
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push the raised version commit and the release tag
+  id-token: write # npm Trusted Publishing (OIDC), no npm token or MFA needed
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing requires npm 11.5.1 or later
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+
+      - name: Verify or raise version
+        id: version
+        run: node .github/scripts/ensure-version.js
+
+      # Pushed before publishing: if publishing fails, the next run sees a version
+      # newer than npm and publishes it without raising it again.
+      - name: Commit raised version
+        if: steps.version.outputs.increased == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(release): v${{ steps.version.outputs.version }}"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - run: npm run build
+
+      - run: npm publish --access public
+
+      - name: Tag release
+        run: |
+          git tag "v${{ steps.version.outputs.version }}"
+          git push origin "v${{ steps.version.outputs.version }}"
+
+      - name: Summary
+        run: |
+          echo "Published soprasteria-ui-library@${{ steps.version.outputs.version }} (increased by developer: ${{ steps.version.outputs.increased }})" >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.62
+* Added a pipeline for automatic deployment of branch `release-v2.0.0` after successfully merging a PR
+
 ## v2.0.61
 * Add `CustomConfirmationModal` that can serve as a delete or basic confirmation modal. It takes `ButtonType` and `SubmitText` to determine the style of the button and the button text
  

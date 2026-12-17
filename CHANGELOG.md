@@ -1,18 +1,20 @@
 # Changelog
 
+## v2.0.63
+* Set zIndex: 1000 in the shared SelectStyles because the open dropdown menu has react-select's default z-index: 1. The active tab in TabView is positioned with z-index: 1, and it comes later in the page. It therefore paints on top of the menu.
+* `DatePickerRange`: Set both calendar popups to `z-index: 1000` so they appear above positioned elements such as active tabs.
+
 ## v2.0.62
 * Added a pipeline for automatic deployment of branch `release-v2.0.0` after successfully merging a PR
 
 ## v2.0.61
-* Set zIndex: 1000 in the shared SelectStyles because the open dropdown menu has react-select's default z-index: 1. The active tab in TabView is positioned with z-index: 1, and it comes later in the page. It therefore paints on top of the menu.
-* `DatePickerRange`: Set both calendar popups to `z-index: 1000` so they appear above positioned elements such as active tabs.
+* Add `CustomConfirmationModal` that can serve as a delete or basic confirmation modal. It takes `ButtonType` and `SubmitText` to determine the style of the button and the button text
  
 ## v2.0.60
 * `TabView`: New accessible tab component with keyboard navigation (arrow keys, Home, End). Works controlled (`activeTabId`/`onTabChange`) or uncontrolled, keeps inactive panels mounted by default so form fields keep their values, and tabs can be marked `invalid`, `disabled` or show a `badge`. Unlike `Tabs`.
 * `SectionCard`: New titled section with an optional description, actions, `nested` style, `invalid` state and `collapsible` behaviour.
 * `DescriptionList`: New label/value list for read-only details with an empty-value fallback and a configurable label width.
 * `TagList`: New list of pill shaped tags for presenting several values, for example residence types.
-* Add `CustomConfirmationModal` that can serve as a delete or basic confirmation modal. It takes `ButtonType` and `SubmitText` to determine the style of the button and the button text
 
 ## v2.0.59
 * Dropdown: The field now clears when it becomes disabled, and option selection is matched by value to keep the selected state consistent.

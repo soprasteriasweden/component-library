@@ -28,6 +28,11 @@ export const SelectStyles: Partial<any> = {
         ...provided,
         position: "static"
     }),
+    // react-select's default (1) ties with positioned siblings such as the active TabView tab, which then paint over the menu.
+    menu: (provided: React.CSSProperties) => ({
+        ...provided,
+        zIndex: 1000
+    }),
     indicatorSeparator: (provided: React.CSSProperties) => ({
         ...provided,
         width: "0px"

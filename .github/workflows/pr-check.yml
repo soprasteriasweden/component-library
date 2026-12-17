@@ -1,0 +1,27 @@
+name: PR check
+
+# Builds the library on every pull request to the release branch and warns
+# if the version or CHANGELOG has not been updated. Changes nothing.
+on:
+  pull_request:
+    branches: [release-v2.0.0]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Check version and CHANGELOG
+        run: node .github/scripts/ensure-version.js --check

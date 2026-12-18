@@ -4,6 +4,7 @@ export declare enum ButtonType {
     createAlt = "btn-outline-primary btn-create-alt",
     edit = "btn-primary btn-edit",
     editAlt = "btn-outline-primary btn-edit-alt",
+    editAltNoOutline = "text-secondary border-0",
     credit = "btn-warning",
     download = "btn-primary btn-download",
     pdf = "btn-primary btn-pdf",

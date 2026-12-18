@@ -9,7 +9,6 @@ $section-card-danger-default: #dc3545;
     &__header {
         align-items: center;
         background-color: #f8f9fa;
-        border-bottom: 1px solid var(--section-card-border, $section-card-border-default);
         border-radius: 0.25rem 0.25rem 0 0;
         display: flex;
         gap: 1rem;
@@ -61,11 +60,32 @@ $section-card-danger-default: #dc3545;
     }
 
     &__body {
+        border-top: 1px solid var(--section-card-border, $section-card-border-default);
         padding: 1.25rem;
 
         &[hidden] {
             display: none;
         }
+    }
+
+    &--plain {
+    background-color: transparent;
+    border-color: transparent;
+    margin-inline: -1px; // tar upp den transparenta kanten så texten hamnar exakt i linje
+
+    > .section-card__header {
+        background-color: transparent;
+        padding-inline: 0;
+        padding-top: 1rem;
+        padding-bottom: 0.25rem;
+        border-top: 1px solid var(--section-card-border, $section-card-border-default);
+    }
+
+    > .section-card__body {
+        border-top: 0;
+        padding-inline: 0;
+        padding-top: 0.5rem;
+    }
     }
 
     &--nested {

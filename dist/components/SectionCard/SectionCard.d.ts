@@ -18,6 +18,7 @@ export interface SectionCardProps {
     invalid?: boolean;
     /** Used to build the heading id for aria-labelledby. Defaults to a generated id */
     id?: string;
+    showBackground?: boolean;
     className?: string;
     children?: React.ReactNode;
 }

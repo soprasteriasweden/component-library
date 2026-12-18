@@ -11,14 +11,15 @@ var __rest = (this && this.__rest) || function (s, e) {
 };
 import * as React from "react";
 import { Tooltip } from "bootstrap";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faPen, faDownload, faFilePdf, faFileExcel, faTrash, faSearch } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPlus, faPen, faDownload, faFilePdf, faFileExcel, faTrash, faSearch, } from "@fortawesome/free-solid-svg-icons";
 export var ButtonType;
 (function (ButtonType) {
     ButtonType["create"] = "btn-primary btn-create";
     ButtonType["createAlt"] = "btn-outline-primary btn-create-alt";
     ButtonType["edit"] = "btn-primary btn-edit";
     ButtonType["editAlt"] = "btn-outline-primary btn-edit-alt";
+    ButtonType["editAltNoOutline"] = "text-secondary border-0";
     ButtonType["credit"] = "btn-warning";
     ButtonType["download"] = "btn-primary btn-download";
     ButtonType["pdf"] = "btn-primary btn-pdf";
@@ -46,7 +47,7 @@ export const CustomButton = (props) => {
         const tooltip = new Tooltip(tooltipRef.current, {
             title: tooltipTitle,
             placement: tooltipPlacement,
-            html: true
+            html: true,
         });
         return () => {
             tooltip.dispose();
@@ -57,6 +58,7 @@ export const CustomButton = (props) => {
         [ButtonType.createAlt]: React.createElement(FontAwesomeIcon, { icon: faPlus }),
         [ButtonType.edit]: React.createElement(FontAwesomeIcon, { icon: faPen }),
         [ButtonType.editAlt]: React.createElement(FontAwesomeIcon, { icon: faPen }),
+        [ButtonType.editAltNoOutline]: React.createElement(FontAwesomeIcon, { icon: faPen }),
         [ButtonType.download]: React.createElement(FontAwesomeIcon, { icon: faDownload }),
         [ButtonType.pdf]: React.createElement(FontAwesomeIcon, { icon: faFilePdf }),
         [ButtonType.excel]: React.createElement(FontAwesomeIcon, { icon: faFileExcel }),
@@ -64,7 +66,7 @@ export const CustomButton = (props) => {
         [ButtonType.excelOutline]: React.createElement(FontAwesomeIcon, { icon: faFileExcel }),
         [ButtonType.delete]: React.createElement(FontAwesomeIcon, { icon: faTrash }),
         [ButtonType.deleteAlt]: React.createElement(FontAwesomeIcon, { icon: faTrash }),
-        [ButtonType.search]: React.createElement(FontAwesomeIcon, { icon: faSearch })
+        [ButtonType.search]: React.createElement(FontAwesomeIcon, { icon: faSearch }),
     };
     const renderIcon = (buttonType) => {
         return iconMap[buttonType] || null;
@@ -77,7 +79,7 @@ export const CustomButton = (props) => {
     const resolvedButtonText = buttonText || defaultTextMap[buttonType] || "";
     return (React.createElement("span", { ref: tooltipRef, className: `d-inline-block ${isLoading || disabled ? "cursor-not-allowed" : ""}`, "data-bs-toggle": "tooltip", "data-bs-placement": tooltipPlacement },
         React.createElement("button", Object.assign({}, buttonProps, { type: type, className: `btn btn-sm ${buttonType}`, disabled: isLoading || disabled }),
-            isLoading && React.createElement("span", { className: "spinner-border spinner-border-sm", role: "status", "aria-hidden": "true" }),
+            isLoading && (React.createElement("span", { className: "spinner-border spinner-border-sm", role: "status", "aria-hidden": "true" })),
             renderIcon(buttonType),
             " ", children !== null && children !== void 0 ? children : resolvedButtonText)));
 };

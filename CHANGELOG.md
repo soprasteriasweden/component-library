@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.65
+* Added transparent layout of SectionCard + stories
+* Added a edit button style without outline + story
+
 ## v2.0.64
 * Added a link to the change log from the readme file for easier access
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.0.66
+* Added TableDeleteCell and stories
+
 ## v2.0.65
 * Added transparent layout of SectionCard + stories
 * Added a edit button style without outline + story

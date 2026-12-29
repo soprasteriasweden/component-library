@@ -61,7 +61,7 @@ $section-card-danger-default: #dc3545;
 
     &__body {
         border-top: 1px solid var(--section-card-border, $section-card-border-default);
-        padding: 1.25rem;
+        padding: 0.75rem 1.25rem;
 
         &[hidden] {
             display: none;

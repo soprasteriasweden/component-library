@@ -145,7 +145,7 @@ export const PaginationNavigation: React.FunctionComponent<IPaginationNavigation
     const renderPreviousTenButton = () => {
         return (
             <li key="previousTenPage" className="page-item" onClick={handleClickPreviousTen} >
-                <button type="button" className="page-link">{'<<'}</button>
+                <button type="button" className="page-link" aria-label="Föregående 10 sidor">{'<<'}</button>
             </li>
         )
     }
@@ -153,7 +153,7 @@ export const PaginationNavigation: React.FunctionComponent<IPaginationNavigation
     const renderNextTenButton = () => {
         return (
             <li key="nextTenPage" className="page-item" onClick={handleClickNextTen} >
-                <button type="button" className="page-link">{'>>'}</button>
+                <button type="button" className="page-link" aria-label="Nästa 10 sidor">{'>>'}</button>
             </li>
         )
     }
@@ -184,7 +184,7 @@ export const PaginationNavigation: React.FunctionComponent<IPaginationNavigation
                                             );
                                             if (page === pagination.currentPage) return (
                                                 <li key={index} className="page-item active">
-                                                    <span className="page-link">
+                                                    <span className="page-link" aria-current="page">
                                                         {page}
                                                         <span className="sr-only" />
                                                     </span>

@@ -92,6 +92,12 @@ export const DatePickerRange: React.FunctionComponent<IDatePickerRange> = ({
 
     const labelClassName = inlineLabel ? `col-${labelCol} col-form-label col-form-label-sm` : "";
 
+    // With a single label for the whole range, each input also needs hidden text telling the two apart.
+    const rangeId = React.useId();
+    const rangeLabelId = `${rangeId}-label`;
+    const fromHintId = `${rangeId}-from`;
+    const toHintId = `${rangeId}-to`;
+
     return (
         <div className={`${className} form-group ${inlineLabel ? "row" : ""}`}>
             {labelSecondary ? (
@@ -103,11 +109,17 @@ export const DatePickerRange: React.FunctionComponent<IDatePickerRange> = ({
                 </div>
             ) : (
                 // One label describing the whole range
-                <label htmlFor={name} className={labelClassName}>
+                <label id={rangeLabelId} htmlFor={name} className={labelClassName}>
                     {label}:{requiredMark(requiredFrom || requiredTo)}
                 </label>
             )}
             <div className={inlineLabel ? `col-${inputCol}` : ""}>
+                {!labelSecondary && (
+                    <>
+                        <span id={fromHintId} hidden>startdatum</span>
+                        <span id={toHintId} hidden>slutdatum</span>
+                    </>
+                )}
                 <div className="input-group">
                     <div className="date-picker-range__wrapper">
                         <div className="date-picker-range__date">
@@ -115,6 +127,7 @@ export const DatePickerRange: React.FunctionComponent<IDatePickerRange> = ({
                                 {...popperSettings}
                                 name={name}
                                 id={name}
+                                ariaLabelledBy={labelSecondary ? undefined : `${rangeLabelId} ${fromHintId}`}
                                 selected={fromDate}
                                 onChange={date => {
                                     setFromDate(date);
@@ -147,6 +160,7 @@ export const DatePickerRange: React.FunctionComponent<IDatePickerRange> = ({
                                 {...popperSettings}
                                 name={nameSecondary}
                                 id={nameSecondary}
+                                ariaLabelledBy={labelSecondary ? undefined : `${rangeLabelId} ${toHintId}`}
                                 selected={toDate}
                                 onChange={date => {
                                     setToDate(date);

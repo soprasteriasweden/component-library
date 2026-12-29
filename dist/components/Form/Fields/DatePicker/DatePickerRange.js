@@ -61,6 +61,11 @@ export const DatePickerRange = ({ name, nameSecondary, label, labelSecondary, cl
     const errorType = (_a = getNestedObjectValue(errors, name)) === null || _a === void 0 ? void 0 : _a.type;
     const errorTypeSecondary = (_b = getNestedObjectValue(errors, nameSecondary)) === null || _b === void 0 ? void 0 : _b.type;
     const labelClassName = inlineLabel ? `col-${labelCol} col-form-label col-form-label-sm` : "";
+    // With a single label for the whole range, each input also needs hidden text telling the two apart.
+    const rangeId = React.useId();
+    const rangeLabelId = `${rangeId}-label`;
+    const fromHintId = `${rangeId}-from`;
+    const toHintId = `${rangeId}-to`;
     return (React.createElement("div", { className: `${className} form-group ${inlineLabel ? "row" : ""}` },
         labelSecondary ? (
         // Two labels: one per input, so each date field is individually labelled
@@ -74,15 +79,18 @@ export const DatePickerRange = ({ name, nameSecondary, label, labelSecondary, cl
                 requiredMark(requiredTo)),
             ":")) : (
         // One label describing the whole range
-        React.createElement("label", { htmlFor: name, className: labelClassName },
+        React.createElement("label", { id: rangeLabelId, htmlFor: name, className: labelClassName },
             label,
             ":",
             requiredMark(requiredFrom || requiredTo))),
         React.createElement("div", { className: inlineLabel ? `col-${inputCol}` : "" },
+            !labelSecondary && (React.createElement(React.Fragment, null,
+                React.createElement("span", { id: fromHintId, hidden: true }, "startdatum"),
+                React.createElement("span", { id: toHintId, hidden: true }, "slutdatum"))),
             React.createElement("div", { className: "input-group" },
                 React.createElement("div", { className: "date-picker-range__wrapper" },
                     React.createElement("div", { className: "date-picker-range__date" },
-                        React.createElement(DatePicker, Object.assign({}, popperSettings, { name: name, id: name, selected: fromDate, onChange: date => {
+                        React.createElement(DatePicker, Object.assign({}, popperSettings, { name: name, id: name, ariaLabelledBy: labelSecondary ? undefined : `${rangeLabelId} ${fromHintId}`, selected: fromDate, onChange: date => {
                                 setFromDate(date);
                                 setValue(name, date === null || date === void 0 ? void 0 : date.toLocaleDateString("sv-se"), { shouldValidate: true });
                                 onChangeFrom === null || onChangeFrom === void 0 ? void 0 : onChangeFrom(date);
@@ -90,7 +98,7 @@ export const DatePickerRange = ({ name, nameSecondary, label, labelSecondary, cl
                         errorType === "required" && (React.createElement("span", { className: "text-danger d-block" }, "V\u00E4lj ett datum"))),
                     React.createElement("span", { className: "date-connector form-control-plaintext form-control-sm", "aria-hidden": "true" }, " \u2013"),
                     React.createElement("div", { className: "date-picker-range__date" },
-                        React.createElement(DatePicker, Object.assign({}, popperSettings, { name: nameSecondary, id: nameSecondary, selected: toDate, onChange: date => {
+                        React.createElement(DatePicker, Object.assign({}, popperSettings, { name: nameSecondary, id: nameSecondary, ariaLabelledBy: labelSecondary ? undefined : `${rangeLabelId} ${toHintId}`, selected: toDate, onChange: date => {
                                 setToDate(date);
                                 setValue(nameSecondary, date === null || date === void 0 ? void 0 : date.toLocaleDateString("sv-se"), { shouldValidate: true });
                                 onChangeTo === null || onChangeTo === void 0 ? void 0 : onChangeTo(date);

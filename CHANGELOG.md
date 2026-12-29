@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.67
+No props or visual appearance have changed.
+* `MultiSelect`: The label is now connected to the input, so screen readers announce the field name and clicking the label focuses the field. When the required validation fails, the input is marked as invalid and refers to the error message.
+* `DatePickerRange`: When a single label describes the range (no `labelSecondary`), the two inputs now get the names "&lt;label&gt; startdatum" and "&lt;label&gt; slutdatum". Previously the second input had no name.
+* `PaginationNavigation`: The current page is marked with `aria-current="page"`, and the `<<` and `>>` buttons are named "Föregående 10 sidor" and "Nästa 10 sidor".
+
 ## v2.0.66
 * Added TableDeleteCell and stories
 

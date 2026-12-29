@@ -105,11 +105,11 @@ export const PaginationNavigation = ({ pagination, ariaLabel, pageNeighbours, se
     };
     const renderPreviousTenButton = () => {
         return (React.createElement("li", { key: "previousTenPage", className: "page-item", onClick: handleClickPreviousTen },
-            React.createElement("button", { type: "button", className: "page-link" }, '<<')));
+            React.createElement("button", { type: "button", className: "page-link", "aria-label": "F\u00F6reg\u00E5ende 10 sidor" }, '<<')));
     };
     const renderNextTenButton = () => {
         return (React.createElement("li", { key: "nextTenPage", className: "page-item", onClick: handleClickNextTen },
-            React.createElement("button", { type: "button", className: "page-link" }, '>>')));
+            React.createElement("button", { type: "button", className: "page-link", "aria-label": "N\u00E4sta 10 sidor" }, '>>')));
     };
     return (React.createElement(Fragment, null, pagination !== undefined ?
         React.createElement("nav", { "aria-label": ariaLabel },
@@ -126,7 +126,7 @@ export const PaginationNavigation = ({ pagination, ariaLabel, pageNeighbours, se
                                         React.createElement("span", { className: "sr-only" }))));
                             if (page === pagination.currentPage)
                                 return (React.createElement("li", { key: index, className: "page-item active" },
-                                    React.createElement("span", { className: "page-link" },
+                                    React.createElement("span", { className: "page-link", "aria-current": "page" },
                                         page,
                                         React.createElement("span", { className: "sr-only" }))));
                             return (React.createElement("li", { key: index, className: "page-item", onClick: () => handleClick(Number(page)) },

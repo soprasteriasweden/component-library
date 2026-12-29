@@ -14,6 +14,8 @@ export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, def
     const [options, setOptions] = React.useState<IOption[]>([])
     var selectRef = React.useRef<any>();
     const isResetting = React.useRef(false);
+    const inputId = React.useId();
+    const errorId = `${inputId}-error`;
 
     interface IOption {
         value: string;
@@ -109,12 +111,15 @@ export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, def
 
     return (
         <div className="form-group row">
-            <label className={`col-${labelCol ?? 4} col-form-label`}>{label}:{required ? "*" : ""}</label>
+            <label htmlFor={inputId} className={`col-${labelCol ?? 4} col-form-label`}>{label}:{required ? "*" : ""}</label>
             <div className={`col-${inputCol ?? 8}`}>
                 <div className="input-group">
                     <div className="flex-grow-1" style={{ minWidth: 0 }}>
                         <Select
                             ref={selectRef}
+                            inputId={inputId}
+                            aria-invalid={errorType === "required"}
+                            aria-errormessage={errorType === "required" ? errorId : undefined}
                             placeholder={placeholder}
                             filterOption={createFilter({
                                 ignoreAccents: false,
@@ -138,7 +143,7 @@ export const MultiSelect: React.FunctionComponent<IMultiSelect> = ({ values, def
                         />
                     )}
                 </div>
-                <span className="text-danger">{errorType === "required" && (requiredValidationMessage || "Välj minst ett värde")}</span>
+                <span id={errorId} className="text-danger">{errorType === "required" && (requiredValidationMessage || "Välj minst ett värde")}</span>
             </div>
         </div>
     )
